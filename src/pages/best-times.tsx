@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from "react"
+import { Notes } from "@/components/notes"
 import { Search } from "@/components/search"
 import { List, Stat, Words } from "@/components/ui"
 import type { Forecast } from "@/types"
@@ -10,7 +11,10 @@ import { hourLabel } from "@/lib/time"
 import { speed, speedUnit, temp } from "@/lib/units"
 
 export default function BestTimes() {
-  const { forecast, place } = useForecast()
+  const { forecast, place, failed } = useForecast()
+  const unit = useUnit()
+  const wind = (kmh: number) => `${speed(kmh, unit)} ${speedUnit(unit)}`
+  const range = (from: number, to: number) => `${temp(from, unit)} to ${temp(to, unit)}`
   return (
     <>
       <section className="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-6 pt-16 pb-12 max-md:pt-8">
@@ -28,8 +32,26 @@ export default function BestTimes() {
       {forecast ? (
         <Outings forecast={forecast} />
       ) : (
-        <div className="min-h-[900px]" role="status" aria-label="Loading" />
+        !failed && <div className="min-h-[900px]" role="status" aria-label="Loading" />
       )}
+      <Notes
+        title="What makes an hour good"
+        notes={[
+          [
+            "Running",
+            `Best when it feels like ${range(10, 18)}, with wind under ${wind(20)} and little chance of rain. Daylight counts for a lot.`,
+          ],
+          [
+            "Cycling",
+            `Best when it feels like ${range(15, 25)}. It can be a little windier than for a run, up to ${wind(25)}, but it should be drier.`,
+          ],
+          [
+            "Outdoor dining",
+            `Best around lunch or dinner when it feels like ${range(18, 28)}, with wind under ${wind(15)} and almost no chance of rain.`,
+          ],
+          ["Photography", "Daylight only. A few clouds beat a clear sky, and a low sun beats midday."],
+        ]}
+      />
     </>
   )
 }

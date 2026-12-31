@@ -81,18 +81,19 @@ export function Settings() {
 /** Says what went wrong without taking away what still works */
 function Notice() {
   const { forecast, place, failed, locateError, retry } = useForecast()
-  const stale = failed && forecast
-  const text = stale
-    ? forecast.place === place
-      ? "Couldn’t refresh the forecast. You’re seeing the last one that loaded."
-      : `Couldn’t load ${place.name}. Still showing ${forecast.place.name}.`
-    : locateError
+  const text = !failed
+    ? locateError
+    : !forecast
+      ? `Couldn’t load the weather for ${place.name}.`
+      : forecast.place === place
+        ? "Couldn’t refresh the forecast. You’re seeing the last one that loaded."
+        : `Couldn’t load ${place.name}. Still showing ${forecast.place.name}.`
   return (
     <div role="status" className="wrap">
       {text && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 rounded-md bg-coral px-6 py-3 text-on-color">
           <p className="type-strong">{text}</p>
-          {stale && (
+          {failed && (
             <button type="button" onClick={retry} className="min-h-11 type-strong underline underline-offset-4">
               Try again
             </button>
@@ -119,29 +120,16 @@ function Footer() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
+  const { forecast, failed } = useForecast()
   return (
     <>
       <Nav />
       <div className="h-[82px] max-md:h-[122px]" />
       <Notice />
-      <main tabIndex={-1} className="min-h-[80svh]">
+      <main tabIndex={-1} className="min-h-[80svh]" data-lost={failed && !forecast ? "" : undefined}>
         {children}
       </main>
       <Footer />
     </>
-  )
-}
-
-/** For a first load that failed: nothing to show, so say so and offer a way on */
-export function Trouble() {
-  const { place, retry } = useForecast()
-  return (
-    <section role="alert" className="wrap flex flex-col items-start gap-8 py-20">
-      <h1 className="max-w-[9em] type-display">The forecast didn’t load.</h1>
-      <p className="max-w-[26em] type-lead">
-        We couldn’t get the weather for {place.name}. Check your connection, then try again.
-      </p>
-      <Button onClick={retry}>Try again</Button>
-    </section>
   )
 }

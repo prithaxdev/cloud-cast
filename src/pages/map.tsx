@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet"
+import { Notes } from "@/components/notes"
 import { Num } from "@/components/num"
 import { Search } from "@/components/search"
 import { Button, List, Segmented, Words } from "@/components/ui"
@@ -35,7 +36,7 @@ function layerTiles(layer: Layer, dark: boolean) {
 }
 
 export default function MapPage() {
-  const { place, forecast, choose } = useForecast()
+  const { place, forecast, choose, failed: lost } = useForecast()
   const unit = useUnit()
   const dark = useDark()
   const [layer, setLayer] = useState<Layer>("map")
@@ -70,90 +71,109 @@ export default function MapPage() {
   const tone = spot && fill(heat(spot.temp))
 
   return (
-    <section className="wrap grid grid-cols-1 items-start gap-8 pt-8 pb-16 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-      <div className="flex flex-col gap-8 max-lg:gap-5">
-        <h1 className="type-title">
-          <Words>Weather nearby</Words>
-        </h1>
-        <Search small />
-      </div>
+    <>
+      <section className="wrap grid grid-cols-1 items-start gap-8 pt-8 pb-16 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+        <div className="flex flex-col gap-8 max-lg:gap-5">
+          <h1 className="type-title">
+            <Words>Weather nearby</Words>
+          </h1>
+          <Search small />
+        </div>
 
-      {/* On phones the map comes before the reading it controls */}
-      <div className="flex flex-col gap-8 max-lg:order-last">
-        <div
-          aria-live="polite"
-          aria-busy={!spot}
-          className="flex min-h-[270px] flex-col rounded-md p-6 text-on-color transition-[background-color] duration-400 ease-out"
-          style={{ background: tone ?? "var(--rule)" }}
-        >
-          <h2 className="type-subhead">{spot ? spotName(spot, unit) : place.name}</h2>
-          <p className="font-medium">{spot ? SKIES[skyOf(spot)].name : "Loading"}</p>
+        {/* On phones the map comes before the reading it controls */}
+        <div className="flex flex-col gap-8 max-lg:order-last">
+          <div
+            aria-live="polite"
+            aria-busy={!spot && !lost}
+            className="flex min-h-[270px] flex-col rounded-md p-6 text-on-color transition-[background-color] duration-400 ease-out"
+            style={{ background: tone ?? "var(--rule)" }}
+          >
+            <h2 className="type-subhead">{spot ? spotName(spot, unit) : place.name}</h2>
+            <p className="font-medium">{spot ? SKIES[skyOf(spot)].name : lost ? "No reading yet" : "Loading"}</p>
+            {spot && (
+              <span className="mt-auto -ml-1.5 type-numeral">
+                <Num>{temp(spot.temp, unit)}</Num>
+              </span>
+            )}
+          </div>
           {spot && (
-            <span className="mt-auto -ml-1.5 type-numeral">
-              <Num>{temp(spot.temp, unit)}</Num>
-            </span>
+            <List
+              items={[
+                `Wind ${speed(spot.wind, unit)} ${speedUnit(unit)}`,
+                `Humidity ${Math.round(spot.humidity)}%`,
+                nearby
+                  ? compare(spot, spots[0], unit)
+                  : failed
+                    ? "Nearby readings didn’t load"
+                    : "Pick a circle to compare",
+              ]}
+            />
+          )}
+          {nearby && (
+            <Button small onClick={goThere} disabled={naming}>
+              {naming ? "Finding its name…" : "Get this forecast"}
+            </Button>
           )}
         </div>
-        {spot && (
-          <List
-            items={[
-              `Wind ${speed(spot.wind, unit)} ${speedUnit(unit)}`,
-              `Humidity ${Math.round(spot.humidity)}%`,
-              nearby
-                ? compare(spot, spots[0], unit)
-                : failed
-                  ? "Nearby readings didn’t load"
-                  : "Pick a circle to compare",
-            ]}
-          />
-        )}
-        {nearby && (
-          <Button small onClick={goThere} disabled={naming}>
-            {naming ? "Finding its name…" : "Get this forecast"}
-          </Button>
-        )}
-      </div>
 
-      <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <div
-          data-on-dark={layer === "satellite" || (layer === "map" && dark) ? "" : undefined}
-          className="map relative isolate aspect-[4/5] overflow-hidden rounded-md md:aspect-[14/9.6]"
-        >
-          <MapContainer
-            center={[place.latitude, place.longitude]}
-            zoom={10}
-            zoomControl={false}
-            scrollWheelZoom={false}
-            className="h-full w-full"
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div
+            data-on-dark={layer === "satellite" || (layer === "map" && dark) ? "" : undefined}
+            className="map relative isolate aspect-[4/5] overflow-hidden rounded-md md:aspect-[14/9.6]"
           >
-            {urls.map((url, i) => (
-              <TileLayer key={url} url={url} attribution={i ? undefined : `&copy; ${credit}`} />
-            ))}
-            {spots.map((s, i) => (
-              <Pin
-                key={s.label}
-                spot={s}
-                unit={unit}
-                on={i === index}
-                tag={i === 0 && !!here}
-                onPick={() => setPicked({ place, spot: i })}
-              />
-            ))}
-            <Follow place={place} />
-            <Zoom />
-          </MapContainer>
-          <div className="absolute top-4 left-4 z-[1000] max-w-[calc(100%-98px)]">
-            <Segmented label="Map style" options={LAYERS} value={layer} onChange={setLayer} />
+            <MapContainer
+              center={[place.latitude, place.longitude]}
+              zoom={10}
+              zoomControl={false}
+              scrollWheelZoom={false}
+              className="h-full w-full"
+            >
+              {urls.map((url, i) => (
+                <TileLayer key={url} url={url} attribution={i ? undefined : `&copy; ${credit}`} />
+              ))}
+              {spots.map((s, i) => (
+                <Pin
+                  key={s.label}
+                  spot={s}
+                  unit={unit}
+                  on={i === index}
+                  tag={i === 0 && !!here}
+                  onPick={() => setPicked({ place, spot: i })}
+                />
+              ))}
+              <Follow place={place} />
+              <Zoom />
+            </MapContainer>
+            <div className="absolute top-4 left-4 z-[1000] max-w-[calc(100%-98px)]">
+              <Segmented label="Map style" options={LAYERS} value={layer} onChange={setLayer} />
+            </div>
           </div>
+          <p className="flex flex-wrap justify-between gap-x-6 gap-y-1 pt-3 type-small">
+            <span>{coordinates(spot ?? place)}</span>
+            <span className="text-ink-soft">
+              Circles are about {distance(28, unit)} {distanceUnit(unit)} away
+            </span>
+          </p>
         </div>
-        <p className="flex flex-wrap justify-between gap-x-6 gap-y-1 pt-3 type-small">
-          <span>{coordinates(spot ?? place)}</span>
-          <span className="text-ink-soft">
-            Circles are about {distance(28, unit)} {distanceUnit(unit)} away
-          </span>
-        </p>
-      </div>
-    </section>
+      </section>
+      <Notes
+        title="How to read the map"
+        notes={[
+          [
+            "The circles",
+            `The one in the middle is the place you picked. The other eight are about ${distance(28, unit)} ${distanceUnit(unit)} away, one in each direction.`,
+          ],
+          [
+            "The colours",
+            `Colour is the temperature, from lilac at ${temp(0, unit)} and below to coral at ${temp(25, unit)} and above.`,
+          ],
+          [
+            "Comparing",
+            "Pick a circle to see its wind, humidity and how much warmer or cooler it is. Height and the sea make the biggest differences.",
+          ],
+        ]}
+      />
+    </>
   )
 }
 
