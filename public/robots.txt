@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cloudcast-app.vercel.app/sitemap.xml
+Sitemap: https://sunspell-app.vercel.app/sitemap.xml
