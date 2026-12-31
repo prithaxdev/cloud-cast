@@ -394,9 +394,6 @@
   .cell-old {
     scale: 0;
   }
-  .cell-plain[data-gone] {
-    animation-play-state: paused;
-  }
   /* Another city's weather is coming: these tiles draw in, ready to be swapped */
   .mosaic[aria-busy="true"] .cell-art {
     scale: 0.6;
@@ -908,6 +905,11 @@
   .cell-plain {
     animation: turn 6.4s cubic-bezier(0.84, 0, 0.16, 1) infinite;
     animation-delay: calc(var(--n) * -410ms);
+  }
+  /* Already replaced, or nothing is on its way */
+  .cell-plain[data-gone],
+  [data-lost] .cell-plain {
+    animation-play-state: paused;
   }
   .cell-art {
     animation: tile-in 800ms cubic-bezier(0.84, 0, 0.16, 1) calc(var(--step) * 55ms) backwards;

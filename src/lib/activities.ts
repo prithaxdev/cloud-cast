@@ -156,6 +156,9 @@ export function outings({ hours, nowIndex }: Forecast): Outing[] {
   })
 }
 
+/** What there is to plan for, before any forecast has loaded */
+export const ACTIVITY_NAMES = ACTIVITIES.map((a) => a.name)
+
 const feelsWord = (c: number) =>
   c < 0 ? "Freezing" : c < 8 ? "Cold" : c < 15 ? "Cool" : c < 22 ? "Mild" : c < 29 ? "Warm" : "Hot"
 const rainWord = (p: number) => (p < 15 ? "dry" : p < 40 ? "mostly dry" : "likely wet")

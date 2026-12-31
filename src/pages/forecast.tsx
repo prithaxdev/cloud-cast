@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from "react"
 import { clsx } from "clsx"
 import { Explorer } from "@/components/explorer"
+import { Notes } from "@/components/notes"
 import { Num } from "@/components/num"
 import { Search } from "@/components/search"
 import { Settings } from "@/components/shell"
@@ -37,6 +38,27 @@ export default function ForecastPage() {
         <Settings />
       </div>
       {forecast ? <Loaded forecast={forecast} /> : <Waiting />}
+      <Notes
+        title="How to read it"
+        notes={[
+          [
+            "Feels like",
+            "The temperature you notice on your skin. Wind and dry air make it cooler. Humid air and strong sun make it warmer.",
+          ],
+          [
+            "Day score",
+            "Being outside today as one number out of 100, from how warm it feels, the chance of rain, the wind, the UV and the sky.",
+          ],
+          [
+            "Chance of rain",
+            "How likely rain is, not how heavy it will be. A day with less than a 10% chance is shown as dry.",
+          ],
+          [
+            "UV index",
+            "Up to 2 is low, 3 to 5 is moderate, 6 to 7 is high, 8 to 10 is very high and 11 or more is extreme. Wear sunscreen from 3.",
+          ],
+        ]}
+      />
     </>
   )
 }
@@ -45,13 +67,14 @@ const TOP =
   "wrap grid grid-cols-1 gap-9 pt-4 pb-20 lg:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:grid-cols-[minmax(0,460px)_minmax(0,1fr)_minmax(0,400px)]"
 
 function Waiting() {
-  const { place } = useForecast()
+  const { place, failed } = useForecast()
   return (
-    <section className={clsx(TOP, "min-h-[1200px] content-start")} role="status">
+    <section className={clsx(TOP, "content-start", !failed && "min-h-[1200px]")} role="status">
       <Tile shape="leaf" tone="lime-light" className="cell-plain w-full" style={{ "--n": 0 } as CSSProperties} />
       <div className="flex flex-col gap-4 py-4">
-        <span className="type-hand">Looking at the sky</span>
+        <span className="type-hand">{failed ? "No word from the sky yet" : "Looking at the sky"}</span>
         <h1 className="type-display">
+          <span className="sr-only">Weather in </span>
           <Words>{place.name}</Words>
         </h1>
       </div>
@@ -134,6 +157,7 @@ function Top({ forecast, at }: { forecast: Forecast; at: string }) {
           {weekday(at)}, {clock(at)}
         </span>
         <h1 className="type-display">
+          <span className="sr-only">Weather in </span>
           <Words>{place.name}</Words>
         </h1>
         <p className="follow max-w-[13em] type-heading">{outlook(forecast)}</p>

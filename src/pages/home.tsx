@@ -5,7 +5,7 @@ import { Search } from "@/components/search"
 import { Tile } from "@/components/tile"
 import { Button, Guide, Link, Words } from "@/components/ui"
 import type { Forecast } from "@/types"
-import { dayScore, outings, HOURS_AHEAD } from "@/lib/activities"
+import { ACTIVITY_NAMES, dayScore, outings, HOURS_AHEAD } from "@/lib/activities"
 import { regionOf, useForecast } from "@/lib/forecast"
 import { insights, TIMES, week } from "@/lib/outlook"
 import type { Shape } from "@/lib/shapes"
@@ -33,7 +33,7 @@ export default function Home() {
 // ── The week as tiles ───────────────────────────────────────────────────────
 
 function Hero() {
-  const { forecast, place, pending } = useForecast()
+  const { forecast, place, pending, failed } = useForecast()
   const unit = useUnit()
   const moving = pending && forecast?.place !== place
   const slots = forecast && week(forecast)
@@ -118,7 +118,9 @@ function Hero() {
                 </span>
               </>
             ) : (
-              <span className="type-hand">Looking at the sky over {place.name}</span>
+              <span className="type-hand">
+                {failed ? `No word from the sky over ${place.name} yet` : `Looking at the sky over ${place.name}`}
+              </span>
             )}
           </div>
         </div>
@@ -193,6 +195,12 @@ function Lanes({ forecast }: { forecast?: Forecast }) {
         </p>
       </div>
       <ul className="min-h-[316px] border-b border-rule">
+        {!forecast &&
+          ACTIVITY_NAMES.map((name) => (
+            <li key={name} className="flex min-h-[79px] items-center border-t border-rule type-subhead">
+              {name}
+            </li>
+          ))}
         {forecast &&
           outings(forecast).map((o) => (
             <li
@@ -287,7 +295,11 @@ function Details({ forecast }: { forecast?: Forecast }) {
         <LinkCard
           to="/forecast"
           title={top?.title ?? "Plain warnings"}
-          text={top?.text ?? "Nothing to warn you about right now."}
+          text={
+            forecast
+              ? (top?.text ?? "Nothing to warn you about right now.")
+              : "Heat, ice, storms and strong wind, in words you can act on."
+          }
           tone="coral"
           glyph="halves"
         />
