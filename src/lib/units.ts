@@ -15,3 +15,6 @@ export const speedUnit = (unit: Unit) => (unit === "celsius" ? "km/h" : "mph")
 export const distance = (km: number, unit: Unit) => Math.round(unit === "celsius" ? km : km / 1.609)
 
 export const distanceUnit = (unit: Unit) => (unit === "celsius" ? "km" : "mi")
+
+export const rainfall = (mm: number, unit: Unit) =>
+  unit === "celsius" ? `${Math.round(mm)}\u00a0mm` : `${(mm / 25.4).toFixed(1)}\u00a0in`

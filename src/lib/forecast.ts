@@ -12,6 +12,8 @@ export type ForecastState = {
   /** Why the visitor's location couldn't be used */
   locateError: string | null
   choose: (place: Place) => void
+  /** Shows a place without remembering it as the visitor’s own */
+  visit: (place: Place) => void
   locate: () => void
   retry: () => void
 }

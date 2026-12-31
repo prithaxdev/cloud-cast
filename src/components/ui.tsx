@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react"
 import { clsx } from "clsx"
-import { navigate, PAGES, preload, type Path } from "@/lib/router"
+import { navigate, preload, type Path } from "@/lib/router"
 import { Num } from "./num"
 
 // ── Links and buttons ───────────────────────────────────────────────────────
@@ -14,10 +14,7 @@ type LinkProps = {
 }
 
 export function Link({ to, className, style, current, children }: LinkProps) {
-  const warm = () => {
-    const path = to.split("#")[0]
-    if (path in PAGES) preload(path as Path)
-  }
+  const warm = () => preload(to.split("#")[0] as Path)
   const onClick = (e: MouseEvent) => {
     // Leave new tabs, windows and downloads to the browser.
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return

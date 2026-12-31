@@ -41,7 +41,12 @@ export type Unit = "celsius" | "fahrenheit"
 const UNIT_KEY = "sunspell-unit"
 let unit: Unit = read(UNIT_KEY) === "fahrenheit" ? "fahrenheit" : "celsius"
 
-export const useUnit = () => useSyncExternalStore(subscribe, () => unit)
+export const useUnit = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => unit,
+    () => unit
+  )
 
 export function setUnit(next: Unit) {
   unit = next
@@ -58,7 +63,7 @@ let theme = read(THEME_KEY)
 
 const isDark = () => theme === "dark" || (theme !== "light" && system.matches)
 
-export const useDark = () => useSyncExternalStore(subscribe, isDark)
+export const useDark = () => useSyncExternalStore(subscribe, isDark, isDark)
 
 function paint() {
   const apply = () => {
