@@ -1,87 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-intro>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <!-- Primary SEO -->
-    <title>Cloud Cast - Real-Time Weather Dashboard</title>
-    <meta
-      name="description"
-      content="Cloud Cast is a free, real-time weather dashboard with hourly and 7-day forecasts, interactive charts, location maps, and light/dark theming. No sign-up required."
-    />
-    <meta
-      name="keywords"
-      content="weather dashboard, weather forecast, hourly forecast, 7-day forecast, weather app, real-time weather, temperature, precipitation, wind speed, UV index"
-    />
-    <meta name="author" content="Cloud Cast" />
-    <meta
-      name="robots"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-    />
-    <link rel="canonical" href="https://cloudcast-app.vercel.app/" />
+    <title>%TITLE%</title>
+    <meta name="description" content="%DESCRIPTION%" />
+    <meta name="author" content="Sunspell" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="%URL%" />
 
-    <!-- Theme -->
-    <meta name="theme-color" content="#FF6900" />
+    <!-- Theme, set before the first paint. src/lib/settings.ts follows the same rule. -->
+    <meta name="theme-color" content="#f0f0f0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="msapplication-TileColor" content="#FF6900" />
+    <script>
+      try {
+        var theme = localStorage.getItem("theme")
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark")
+          document.querySelector('meta[name="theme-color"]').content = "#1c1c1a"
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cloud Cast" />
-    <meta
-      property="og:title"
-      content="Cloud Cast — Real-Time Weather Dashboard"
-    />
-    <meta
-      property="og:description"
-      content="Free real-time weather dashboard with hourly and 7-day forecasts, interactive charts, location maps, and light/dark theming. No sign-up required."
-    />
-    <meta property="og:url" content="https://cloudcast-app.vercel.app/" />
-    <meta
-      property="og:image"
-      content="https://cloudcast-app.vercel.app/og-image.png"
-    />
+    <meta property="og:site_name" content="Sunspell" />
+    <meta property="og:title" content="%TITLE%" />
+    <meta property="og:description" content="%DESCRIPTION%" />
+    <meta property="og:url" content="%URL%" />
+    <meta property="og:image" content="%SITE%/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Cloud Cast weather dashboard showing current conditions, forecast charts, and location map"
-    />
+    <meta property="og:image:alt" content="A week of weather drawn as coloured tiles, beside the Sunspell logo" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Cloud Cast — Real-Time Weather Dashboard"
-    />
-    <meta
-      name="twitter:description"
-      content="Free real-time weather dashboard with hourly and 7-day forecasts, interactive charts, and location maps."
-    />
-    <meta
-      name="twitter:image"
-      content="https://cloudcast-app.vercel.app/og-image.png"
-    />
-    <meta name="twitter:image:alt" content="Cloud Cast weather dashboard" />
+    <meta name="twitter:title" content="%TITLE%" />
+    <meta name="twitter:description" content="%DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE%/og-image.png" />
+    <meta name="twitter:image:alt" content="A week of weather drawn as coloured tiles, beside the Sunspell logo" />
 
-    <!-- Favicons -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2"
+    />
+
+    <!-- Favicons. Browsers cache these hard: raise the version when the mark changes. -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
 
     <!-- JSON-LD: WebApplication structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Cloud Cast",
-        "url": "https://cloudcast-app.vercel.app/",
-        "description": "Real-time weather dashboard with hourly and 7-day forecasts, interactive charts, location maps, and light/dark theming. No sign-up required.",
+        "name": "Sunspell",
+        "alternateName": "Cloudcast",
+        "url": "%SITE%/",
+        "description": "Read the week’s weather at a glance. The picture shows the sky, the colour shows how warm it will be. Hourly and 7-day forecasts, the best hours to go out, and a map of what’s nearby.",
         "applicationCategory": "WeatherApplication",
         "operatingSystem": "Web",
         "browserRequirements": "Requires JavaScript. Requires a modern browser.",
@@ -91,17 +77,15 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Real-time current weather conditions",
-          "7-day daily forecast",
-          "24-hour hourly forecast",
-          "48-hour interactive weather charts",
-          "Interactive location map",
-          "Browser geolocation support",
-          "Location search with geocoding",
-          "Celsius and Fahrenheit unit toggle",
-          "Light, dark, and system theme modes"
+          "A week of weather as picture tiles",
+          "Hourly forecast for the next 24 hours",
+          "48-hour chart of rain, wind, humidity, cloud, UV, visibility and pressure",
+          "Best two hours for running, cycling, outdoor dining and photography",
+          "Map of temperatures nearby",
+          "Celsius and Fahrenheit",
+          "Light and dark themes"
         ],
-        "screenshot": "https://cloudcast-app.vercel.app/og-image.png",
+        "screenshot": "%SITE%/og-image.png",
         "inLanguage": "en",
         "isAccessibleForFree": true
       }
@@ -109,6 +93,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Sunspell weather forecast</h1>
+      <p>Sunspell needs JavaScript to load the weather. Turn it on, then reload this page.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,194 +1,1014 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/figtree";
-@import "@fontsource-variable/geist-mono";
-
-@custom-variant dark (&:is(.dark *));
+@import "@fontsource-variable/host-grotesk";
+@import "@fontsource-variable/caveat";
 
 /*
- * Graphite ramp with a faint cool tint (open sky), one accent: the brand
- * orange, used for the sun, the "Now" mark and the map pin only.
+ * Loop: flat colour tiles and black type at one weight on pale grey, with
+ * hairline guides. Lime is the only colour that means "you can act here".
+ * Coral is for the one thing to notice.
  */
-:root {
-  --background: #f6f7f9;
-  --foreground: #14161a;
-  --card: #ffffff;
-  --card-foreground: #14161a;
-  --popover: #ffffff;
-  --popover-foreground: #14161a;
-  --primary: #14161a;
-  --primary-foreground: #ffffff;
-  --secondary: #eef0f3;
-  --secondary-foreground: #14161a;
-  --muted: #eef0f3;
-  --muted-foreground: #6b7080;
-  --subtle-foreground: #4f5462;
-  --accent: #eef0f3;
-  --accent-foreground: #14161a;
-  --destructive: #dc2626;
-  --positive: #16a34a;
-  --border: rgb(20 22 26 / 8%);
-  --input: rgb(20 22 26 / 12%);
-  --ring: rgb(20 22 26 / 24%);
-  --brand: #ff6900;
-  --brand-ink: #b84f00;
-  --chart-1: #3d7fc4;
-  --chart-2: #6b7080;
-  --chart-3: #9aa0ad;
-  --chart-4: #c9cdd5;
-  --chart-5: #ff6900;
-  --radius: 0.625rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #14161a;
-  --sidebar-primary: #14161a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef0f3;
-  --sidebar-accent-foreground: #14161a;
-  --sidebar-border: rgb(20 22 26 / 8%);
-  --sidebar-ring: rgb(20 22 26 / 24%);
+:root,
+[data-theme="light"] {
+  --ground: #f0f0f0;
+  --paper: #ffffff;
+  --ink: #000000;
+  --ink-soft: #666661;
+  --on-ink: #ffffff;
+  --rule: #c0c0c0;
+  --grid-paper: rgb(255 110 110 / 0.15);
+  color-scheme: light;
 }
 
-.dark {
-  --background: #131416;
-  --foreground: #ededf0;
-  --card: #18191c;
-  --card-foreground: #ededf0;
-  --popover: #1d1e22;
-  --popover-foreground: #ededf0;
-  --primary: #ededf0;
-  --primary-foreground: #131416;
-  --secondary: #222327;
-  --secondary-foreground: #ededf0;
-  --muted: #222327;
-  --muted-foreground: #81858f;
-  --subtle-foreground: #a4a7b0;
-  --accent: #222327;
-  --accent-foreground: #ededf0;
-  --destructive: #e5484d;
-  --positive: #4cc38a;
-  --border: rgb(237 237 240 / 8%);
-  --input: rgb(237 237 240 / 12%);
-  --ring: rgb(237 237 240 / 28%);
-  --brand: #ff6900;
-  --brand-ink: #ff7a1f;
-  --chart-1: #6aa5e0;
-  --chart-2: #81858f;
-  --chart-3: #5d616b;
-  --chart-4: #3a3c42;
-  --chart-5: #ff6900;
-  --sidebar: #18191c;
-  --sidebar-foreground: #ededf0;
-  --sidebar-primary: #ededf0;
-  --sidebar-primary-foreground: #131416;
-  --sidebar-accent: #222327;
-  --sidebar-accent-foreground: #ededf0;
-  --sidebar-border: rgb(237 237 240 / 8%);
-  --sidebar-ring: rgb(237 237 240 / 28%);
+.dark,
+[data-theme="dark"] {
+  --ground: #1c1c1a;
+  --paper: #2a2a27;
+  --ink: #f0f0f0;
+  --ink-soft: #b4b4ad;
+  --on-ink: #000000;
+  --rule: #55554f;
+  --grid-paper: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+:root {
+  /* Tiles keep their colour in both themes, always with black on top */
+  --on-color: #000000;
+  --lime: #c4f041;
+  --lime-light: #e0f661;
+  --coral: #fa8e66;
+  --apricot: #f3bd77;
+  --sky: #bce6fa;
+  --steel: #9ec3d5;
+  --sage: #aac2aa;
+  --lilac: #c2afff;
+
+  /* Movement is slow at both ends; colour just eases out */
+  --move: 800ms cubic-bezier(0.84, 0, 0.16, 1);
+  --tint: 400ms ease-out;
 }
 
 @theme inline {
-  --font-sans: "Figtree Variable", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --color-brand: var(--brand);
-  --color-brand-ink: var(--brand-ink);
-  --color-positive: var(--positive);
-  --color-subtle-foreground: var(--subtle-foreground);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-3xl: 20px;
-  --radius-4xl: 24px;
+  /* 3.75px steps: 2 = 7.5, 4 = 15, 6 = 22.5, 8 = 30, 12 = 45, 16 = 60, 20 = 75 */
+  --spacing: 3.75px;
+  --font-sans: "Host Grotesk Variable", Arial, sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Print", cursive;
+  --color-ground: var(--ground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-on-ink: var(--on-ink);
+  --color-on-color: var(--on-color);
+  --color-rule: var(--rule);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --color-apricot: var(--apricot);
+  --radius-md: 15px;
+  /* In rem like the defaults, or Tailwind sorts them wrongly */
+  --breakpoint-md: 47.5625rem;
+  --breakpoint-xl: 80.0625rem;
 }
+
+/* ── Type ────────────────────────────────────────────────────────────────── */
+
+@utility type-numeral {
+  font-size: 7.375rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+@utility type-display {
+  font-size: clamp(3rem, 5.2vw, 4.6875rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility type-title {
+  font-size: clamp(2.25rem, 3.85vw, 3.46875rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility type-heading {
+  font-size: clamp(1.8125rem, 2.8vw, 2.53rem);
+  line-height: 1.1;
+  font-weight: 500;
+  text-wrap: balance;
+}
+@utility type-subhead {
+  font-size: 1.594rem;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility type-lead {
+  font-size: clamp(1.1875rem, 1.46vw, 1.3125rem);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+@utility type-strong {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@utility type-hand {
+  font-family: var(--font-hand);
+  font-size: 1.5625rem;
+  line-height: 1.12;
+  font-weight: 700;
+}
+
+/* ── Page ────────────────────────────────────────────────────────────────── */
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background text-foreground antialiased;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-wrap: anywhere; /* some place names are one very long word */
   }
-  html {
-    @apply font-sans;
+  #root {
+    overflow-x: clip; /* guides run past the page edge on phones */
   }
-  button {
-    @apply cursor-pointer;
+  main {
+    outline: 0;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--lime);
+    color: var(--on-color);
   }
 }
 
-/* Recharts tweaks */
-.recharts-tooltip-wrapper {
-  outline: none !important;
+@utility wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.1vw, 30px);
 }
-.recharts-surface {
-  overflow: visible;
+@utility graph-paper {
+  background-image:
+    linear-gradient(90deg, var(--grid-paper) 1px, transparent 1px),
+    linear-gradient(var(--grid-paper) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+/* Square handles at the corners of the thing that's selected */
+@utility handles {
+  border: 1.5px solid var(--handle, var(--ink));
+  --h: linear-gradient(var(--handle, var(--ink)) 0 0);
+  background:
+    var(--h) 0 0 / 7px 7px,
+    var(--h) 100% 0 / 7px 7px,
+    var(--h) 0 100% / 7px 7px,
+    var(--h) 100% 100% / 7px 7px;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
-/* ── Leaflet overrides ─────────────────────────────── */
-.leaflet-container {
+@layer components {
+  /* ── Button: a leaning oval touching a pill ──────────────────────────── */
+  .btn {
+    --b: var(--ink);
+    --t: var(--on-ink);
+    position: relative;
+    display: inline-flex;
+    height: 44px;
+    border-radius: 24px;
+    color: var(--t);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color var(--tint);
+  }
+  .btn-oval {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 37px;
+    margin-right: -1px;
+  }
+  .btn-oval::before {
+    content: "";
+    position: absolute;
+    inset: 1px 3px;
+    border-radius: 50%;
+    background: var(--b);
+    rotate: 24deg;
+    scale: 1 1.05;
+    transition:
+      background-color var(--tint),
+      rotate 600ms cubic-bezier(0.84, 0, 0.16, 1),
+      scale 150ms ease-out;
+  }
+  .btn-oval svg {
+    position: relative;
+    width: 11px;
+  }
+  .btn-pill {
+    display: grid;
+    place-items: center;
+    padding-inline: 22.5px;
+    border-radius: 999px;
+    background: var(--b);
+    transition: background-color var(--tint);
+  }
+  .btn-sm {
+    height: 38px;
+    font-size: 0.75rem;
+  }
+  .btn-sm::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0; /* a 44px target around the small one */
+  }
+  .btn-sm .btn-oval {
+    width: 32px;
+  }
+  .btn-sm .btn-oval svg {
+    width: 9px;
+  }
+  .btn-line {
+    --t: var(--ink);
+    --b: transparent;
+  }
+  .btn-line .btn-pill,
+  .btn-line .btn-oval::before {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) {
+      --b: var(--lime);
+      --t: var(--on-color);
+    }
+    .btn:hover:not(:disabled) .btn-oval::before {
+      rotate: 204deg;
+    }
+  }
+  .btn:active:not(:disabled) {
+    --b: var(--lime-light);
+    --t: var(--on-color);
+  }
+  .btn:active:not(:disabled) .btn-oval::before {
+    scale: 0.92 0.97;
+  }
+
+  /* ── Nav: floats, and steps aside while you read down ────────────────── */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    min-height: 62px;
+    padding: 8px 10px 8px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ground) 82%, transparent);
+    backdrop-filter: blur(10px);
+    view-transition-name: nav;
+    transition: translate 500ms cubic-bezier(0.84, 0, 0.16, 1);
+  }
+  .nav[data-away="true"]:not(:focus-within) {
+    translate: 0 calc(-100% - 20px);
+  }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-inline: auto;
+  }
+  .nav-link {
+    position: relative;
+    padding: 14px 16px;
+    border-radius: 999px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color var(--tint);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 16px 8px;
+    height: 1px;
+    background: currentColor;
+    scale: 0 1;
+    transition: scale 500ms cubic-bezier(0.84, 0, 0.16, 1);
+  }
+  .nav-link[aria-current]::after {
+    scale: 1;
+  }
+  @media (hover: hover) {
+    .nav-link:hover {
+      background: var(--paper);
+    }
+  }
+  @media (max-width: 760px) {
+    .nav {
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      border-radius: 26px;
+      padding: 8px 8px 6px 16px;
+    }
+    .nav .logo {
+      height: 31px;
+    }
+    .nav-links {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule);
+    }
+    .nav-link {
+      padding: 14px 8px;
+      font-size: 0.9375rem;
+    }
+    .nav-link::after {
+      inset-inline: 8px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .nav .btn {
+      display: none; /* the links below go to the same places */
+    }
+  }
+
+  /* The logo's sun climbs a little when the way home is pointed at */
+  .logo-sun {
+    transition: translate 500ms cubic-bezier(0.84, 0, 0.16, 1);
+  }
+  @media (hover: hover) {
+    a:hover > .logo .logo-sun {
+      translate: 0 -7px;
+    }
+  }
+
+  /* ── Mosaic ──────────────────────────────────────────────────────────── */
+  .mosaic {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+  .cell {
+    position: relative;
+    aspect-ratio: 1;
+    color: var(--on-color);
+    container-type: inline-size;
+  }
+  .cell > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transition: scale var(--move);
+  }
+  .cell-label {
+    position: absolute;
+    translate: -50% -50%;
+    font-size: clamp(0.75rem, 26cqw, 1.875rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    pointer-events: none;
+  }
+  .cell-old {
+    scale: 0;
+  }
+  .cell-plain[data-gone] {
+    animation-play-state: paused;
+  }
+  /* Another city's weather is coming: these tiles draw in, ready to be swapped */
+  .mosaic[aria-busy="true"] .cell-art {
+    scale: 0.6;
+  }
+  @media (hover: hover) {
+    button.cell:hover:not(:disabled) > .cell-art {
+      scale: 0.88;
+    }
+  }
+  .cell:focus-visible {
+    outline-offset: -2px;
+    z-index: 3;
+  }
+  .mosaic-pick {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: calc(100% / var(--cols));
+    aspect-ratio: 1;
+    translate: calc(var(--col) * 100%) calc(var(--row) * 100%);
+    transition:
+      translate 500ms cubic-bezier(0.84, 0, 0.16, 1),
+      opacity var(--tint);
+  }
+
+  /* ── Guides: hairlines that run past what they frame ─────────────────── */
+  .guide {
+    position: relative;
+  }
+  .guide > i {
+    position: absolute;
+    background: var(--rule);
+    pointer-events: none;
+  }
+  .guide > .h {
+    inset-inline: -22px;
+    height: 1px;
+  }
+  .guide > .v {
+    inset-block: -22px;
+    width: 1px;
+  }
+  .guide > .dot {
+    width: 7px;
+    height: 7px;
+    margin: -3px;
+    background: var(--ink);
+  }
+  .guide > .cap {
+    position: absolute;
+    top: 100%;
+    margin-top: 8px;
+    font-size: 0.7875rem;
+    line-height: 1.15;
+    max-width: 48%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────────────── */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    min-height: 294px;
+    padding: 15px;
+    border-radius: 15px;
+    color: var(--on-color);
+    text-align: left;
+    overflow: hidden;
+  }
+  .card-glyph {
+    height: 127px;
+    margin-top: auto;
+    padding-top: 15px;
+  }
+  .card-glyph svg {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+    transition:
+      translate var(--move),
+      rotate var(--move);
+  }
+  @media (hover: hover) {
+    .card:hover .card-glyph svg {
+      translate: 12px 0;
+    }
+    .card:hover .card-glyph svg[data-turn] {
+      translate: none;
+      rotate: 90deg;
+    }
+  }
+
+  /* ── Controls ────────────────────────────────────────────────────────── */
+  .switch {
+    position: relative;
+    width: 62px;
+    height: 30px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+  }
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: translate 450ms cubic-bezier(0.3, 1.3, 0.4, 1);
+  }
+  .switch[aria-checked="true"]::after {
+    translate: 32px 0;
+  }
+
+  .segmented {
+    position: relative;
+    display: inline-flex;
+    gap: 2px;
+    max-width: 100%;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    isolation: isolate;
+  }
+  .segmented-pill {
+    position: absolute;
+    inset-block: 4px;
+    left: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--ink);
+    transition:
+      translate 500ms cubic-bezier(0.84, 0, 0.16, 1),
+      width 500ms cubic-bezier(0.84, 0, 0.16, 1);
+  }
+  .segmented button {
+    height: 44px;
+    padding-inline: 18px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color var(--tint);
+  }
+  .segmented button[aria-pressed="true"] {
+    color: var(--on-ink);
+  }
+  .segmented button:focus-visible {
+    outline-offset: -3px;
+  }
+  .segmented button[aria-pressed="true"]:focus-visible {
+    outline-color: var(--on-ink);
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 62px;
+    padding: 0 9px 0 22px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+  .search:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: 0;
+  }
+  .search input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+  .search-sm {
+    height: 44px;
+    padding-inline: 16px;
+  }
+  .search kbd {
+    font: 500 0.8125rem/1 var(--font-sans);
+    color: var(--ink-soft);
+  }
+  @media (hover: none) {
+    .search kbd {
+      display: none;
+    }
+  }
+  .search-popup {
+    width: max(var(--anchor-width), 280px);
+    padding: 6px;
+    border: 1px solid var(--ink);
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 200ms ease-out,
+      scale 200ms ease-out;
+  }
+  .search-popup[data-starting-style],
+  .search-popup[data-ending-style] {
+    opacity: 0;
+    scale: 0.98;
+  }
+  .search-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 8px 14px;
+    border-radius: 16px;
+    cursor: pointer;
+    outline: 0;
+  }
+  .search-option[data-highlighted] {
+    background: var(--lime);
+    color: var(--on-color);
+  }
+  .search-option[data-highlighted] .soft {
+    color: inherit;
+  }
+
+  .outing {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 15px;
+    background: var(--paper);
+    text-align: left;
+    transition:
+      background-color var(--tint),
+      color var(--tint);
+  }
+  .outing > span:first-child {
+    transition: background-color var(--tint);
+  }
+  @media (hover: hover) {
+    .outing:hover {
+      background: var(--lime-light);
+      color: var(--on-color);
+    }
+  }
+  .outing[aria-pressed="true"] {
+    background: var(--tone);
+    color: var(--on-color);
+  }
+
+  /* Columns slide inside their slot, so a change of data never runs layout */
+  .column {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+  }
+  .column > div {
+    height: 100%;
+    translate: 0 calc(100% - var(--v) * 100%);
+    transition:
+      translate var(--move),
+      background-color var(--tint);
+  }
+  /* A level, not an amount: for scales that don't start at zero */
+  .column[data-mark] > div {
+    clip-path: inset(0 0 calc(100% - 14px) 0);
+  }
+
+  .list li {
+    display: flex;
+    gap: 10px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .list li:last-child {
+    border: 0;
+  }
+  .list li::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+    background: currentColor;
+  }
+}
+
+/* The sun swings along its arc from the left end of the horizon */
+.sun {
+  transform-origin: 200px 150px;
+  transform-box: view-box;
+}
+
+/* ── Map ─────────────────────────────────────────────────────────────────── */
+
+.leaflet-container.leaflet-container {
+  background: var(--ground);
   font-family: inherit;
-  background: var(--muted);
 }
-/* Span the map, so the credit's max-width below is measured against it */
-.leaflet-bottom.leaflet-right {
-  left: 0;
+/* Doubled to outrank Leaflet's own sheet, which loads later */
+.leaflet-container.leaflet-container .leaflet-control-attribution {
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.6875rem;
 }
-/* One line at any width, so it never runs up into the coordinate readout */
-.leaflet-control-attribution {
-  max-width: calc(100% - 8px);
+.leaflet-container.leaflet-container .leaflet-control-attribution a {
+  color: inherit;
+}
+/* What marks the chosen pin has to show against the ground it's on */
+.map {
+  --frame: #000;
+  --frame-text: #fff;
+}
+.map[data-on-dark] {
+  --frame: #fff;
+  --frame-text: #000;
+}
+.pin {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--on-color);
+  box-shadow: 0 0 0 1.5px #000;
+  font: 600 1rem/1 var(--font-sans);
+  letter-spacing: -0.03em;
+}
+.pin-tag {
+  position: absolute;
+  top: calc(100% + 13px);
+  left: 50%;
+  padding: 4px 8px;
+  translate: -50% 0;
+  background: var(--frame);
+  color: var(--frame-text);
+  font-size: 0.8125rem;
+  max-width: 150px;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 11px !important;
-  background: transparent !important;
-  color: var(--muted-foreground) !important;
-  box-shadow: none !important;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
-.leaflet-control-attribution a {
-  color: inherit !important;
+.pin-box {
+  --handle: var(--frame);
+  position: absolute;
+  inset: -10px;
+}
+.leaflet-marker-icon:focus-visible {
+  outline: 2px solid var(--frame);
+  outline-offset: 5px;
+  border-radius: 50%;
 }
 
-/* ── Location pin ──────────────────────────────────── */
-.ccast-pin {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow:
-    0 0 0 3px var(--card),
-    0 1px 4px 3px rgb(0 0 0 / 0.25);
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+
+@keyframes turn {
+  0%,
+  8% {
+    rotate: 0deg;
+  }
+  25%,
+  33% {
+    rotate: 90deg;
+  }
+  50%,
+  58% {
+    rotate: 180deg;
+  }
+  75%,
+  83% {
+    rotate: 270deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+@keyframes tile-in {
+  from {
+    rotate: -90deg;
+    scale: 0;
+  }
+}
+@keyframes tile-out {
+  from {
+    scale: 0.6;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes word-in {
+  from {
+    translate: 0 110%;
+  }
+}
+@keyframes draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes draw-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+@keyframes grow {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes sun {
+  from {
+    rotate: 0deg;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes digit-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(0.14em * var(--dir));
+  }
+}
+@keyframes digit-out {
+  to {
+    opacity: 0;
+    translate: 0 calc(-0.14em * var(--dir));
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* Digits that change cross-fade where they stand */
+.digit {
+  position: relative;
+  display: inline-block;
+}
+.digit-old {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* A word rides up from behind its own baseline; the padding spares descenders */
+.word {
+  display: inline-block;
+  max-width: 100%;
+  margin-block: -0.12em;
+  padding-block: 0.12em;
+  overflow: clip;
+}
+.word > span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The loader is the mosaic itself: plain tiles turning, out of step */
+  .cell-plain {
+    animation: turn 6.4s cubic-bezier(0.84, 0, 0.16, 1) infinite;
+    animation-delay: calc(var(--n) * -410ms);
+  }
+  .cell-art {
+    animation: tile-in 800ms cubic-bezier(0.84, 0, 0.16, 1) calc(var(--step) * 55ms) backwards;
+  }
+  .cell-old {
+    animation: tile-out 450ms cubic-bezier(0.84, 0, 0.16, 1) calc(var(--step) * 55ms) backwards;
+  }
+  .cell-label {
+    animation: fade-in 400ms ease-out calc(var(--step) * 55ms + 520ms) backwards;
+  }
+  .mosaic[data-still] :is(.cell-art, .cell-old, .cell-label) {
+    animation: none;
+  }
+
+  .digit-new {
+    animation: digit-in 455ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .digit-old {
+    animation: digit-out 455ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    opacity: 0;
+  }
+
+  /* First load only: words, then guides, then everything that supports them */
+  [data-intro] .word > span {
+    animation: word-in 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--w) * 60ms + 80ms) backwards;
+  }
+  [data-intro] .nav {
+    animation: fade-in 500ms ease-out backwards;
+  }
+  [data-intro] .guide > .h {
+    animation: draw-x var(--move) 150ms backwards;
+  }
+  [data-intro] .guide > .v {
+    animation: draw-y var(--move) 150ms backwards;
+  }
+  [data-intro] .guide > .dot {
+    animation: pop 400ms cubic-bezier(0.22, 1, 0.36, 1) 850ms backwards;
+  }
+  [data-intro] .follow {
+    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--f, 0) * 100ms + 450ms) backwards;
+  }
+
+  /*
+   * Below the fold, scrolling is what plays the animation, so it keeps time
+   * with the page and nothing can stay hidden. Browsers without scroll
+   * timelines show everything in place.
+   */
+  @supports (animation-timeline: view()) {
+    .in-view {
+      view-timeline: --in-view block;
+    }
+    .rise {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .turn-in {
+      animation: tile-in cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: --in-view;
+      animation-range: entry calc(var(--step, 0) * 4% + 10%) entry calc(var(--step, 0) * 4% + 60%);
+    }
+    .wipe {
+      animation: wipe cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .sun {
+      animation: sun cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 100% cover 55%;
+    }
+    .grow > div {
+      animation: grow cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: --in-view;
+      animation-range: entry calc(var(--step, 0) * 1.5%) cover calc(var(--step, 0) * 0.6% + 26%);
+    }
+  }
+}
+
+html[data-transition="page"]::view-transition-old(root) {
+  animation: page-out 160ms ease-out both;
+}
+html[data-transition="page"]::view-transition-new(root) {
+  animation: page-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+html[data-transition="theme"]::view-transition-old(root),
+html[data-transition="theme"]::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
