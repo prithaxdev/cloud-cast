@@ -1,18 +1,36 @@
-import { lazy, Suspense } from "react"
-import { TopBar } from "@/components/top-bar"
-import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton"
+import { useEffect } from "react"
+import { Shell, Trouble } from "@/components/shell"
+import { Button } from "@/components/ui"
+import { useForecast } from "@/lib/forecast"
+import { useRoute } from "@/lib/router"
 
-const Dashboard = lazy(() => import("@/components/dashboard/dashboard"))
+// Long enough for the last tile of the first wave, even on a slow connection
+const INTRO = 2_600
 
-export function App() {
+export default function App() {
+  const { View, failed } = useRoute()
+  const { forecast, failed: noForecast } = useForecast()
+
+  useEffect(() => {
+    if (!View) return
+    const id = setTimeout(() => {
+      delete document.documentElement.dataset.intro
+    }, INTRO)
+    return () => clearTimeout(id)
+  }, [View])
+
   return (
-    <main className="min-h-svh">
-      <TopBar />
-      <Suspense fallback={<DashboardSkeleton />}>
-        <Dashboard />
-      </Suspense>
-    </main>
+    <Shell>
+      {failed ? (
+        <section role="alert" className="wrap flex flex-col items-start gap-8 py-20">
+          <h1 className="type-display">This page didn’t load.</h1>
+          <Button onClick={() => location.reload()}>Reload</Button>
+        </section>
+      ) : noForecast && !forecast ? (
+        <Trouble />
+      ) : (
+        View && <View />
+      )}
+    </Shell>
   )
 }
-
-export default App

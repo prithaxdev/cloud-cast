@@ -1,11 +1,11 @@
 {
-  "name": "Cloud Cast",
-  "short_name": "Cloud Cast",
-  "description": "Real-time weather dashboard with hourly and 7-day forecasts, interactive charts, and location maps.",
+  "name": "Sunspell",
+  "short_name": "Sunspell",
+  "description": "Read the week’s weather at a glance. The picture shows the sky, the colour shows how warm it will be. Hourly and 7-day forecasts, the best hours to go out, and a map of what’s nearby.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#FF6900",
+  "background_color": "#f0f0f0",
+  "theme_color": "#f0f0f0",
   "orientation": "any",
   "icons": [
     {
