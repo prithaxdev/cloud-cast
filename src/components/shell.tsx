@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react"
 import { Logo } from "@/assets/Logo"
 import { useForecast } from "@/lib/forecast"
-import { useRoute, type Path } from "@/lib/router"
+import { isCityPath, useRoute, type Path } from "@/lib/router"
 import { setDark, setUnit, useDark, useUnit } from "@/lib/settings"
 import { Button, Link, Switch } from "./ui"
 
@@ -80,10 +80,13 @@ export function Settings() {
 
 /** Says what went wrong without taking away what still works */
 function Notice() {
+  const { path } = useRoute()
   const { forecast, place, failed, locateError, retry } = useForecast()
-  const text = !failed
+  // The city list needs no forecast, and a city page never shows another's.
+  const lost = failed && path !== "/weather"
+  const text = !lost
     ? locateError
-    : !forecast
+    : !forecast || isCityPath(path)
       ? `Couldn’t load the weather for ${place.name}.`
       : forecast.place === place
         ? "Couldn’t refresh the forecast. You’re seeing the last one that loaded."
@@ -93,7 +96,7 @@ function Notice() {
       {text && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 rounded-md bg-coral px-6 py-3 text-on-color">
           <p className="type-strong">{text}</p>
-          {failed && (
+          {lost && (
             <button type="button" onClick={retry} className="min-h-11 type-strong underline underline-offset-4">
               Try again
             </button>
@@ -109,11 +112,16 @@ function Footer() {
     <footer className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8">
       <Logo size={36} />
       <Settings />
-      <p className="type-small text-ink-soft">
-        Weather by{" "}
-        <a href="https://open-meteo.com/" className="underline underline-offset-4">
-          Open-Meteo
-        </a>
+      <p className="flex flex-wrap items-center gap-x-6 type-small text-ink-soft">
+        <Link to="/weather" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          Weather by city
+        </Link>
+        <span>
+          Weather by{" "}
+          <a href="https://open-meteo.com/" className="underline underline-offset-4">
+            Open-Meteo
+          </a>
+        </span>
       </p>
     </footer>
   )

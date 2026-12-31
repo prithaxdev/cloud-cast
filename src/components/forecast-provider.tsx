@@ -5,7 +5,6 @@ import { ForecastContext } from "@/lib/forecast"
 import { load, save } from "@/lib/settings"
 import { useAsync } from "@/lib/use-async"
 
-// From before the app was renamed. Changing it would forget everyone's place.
 const PLACE_KEY = "sunspell-location"
 const STALE_AFTER = 15 * 60_000
 
@@ -24,9 +23,15 @@ const isPlace = (v: unknown): v is Place =>
   Number.isFinite((v as Place).latitude) &&
   Number.isFinite((v as Place).longitude)
 
-export function ForecastProvider({ children }: { children: ReactNode }) {
+type Props = {
+  /** The place to open with, instead of the visitor’s own */
+  start?: Place
+  children: ReactNode
+}
+
+export function ForecastProvider({ start, children }: Props) {
   const [saved] = useState(() => load(PLACE_KEY, isPlace))
-  const [place, setPlace] = useState<Place>(saved ?? LISBON)
+  const [place, setPlace] = useState<Place>(start ?? saved ?? LISBON)
   const [round, setRound] = useState(0)
   const [locating, setLocating] = useState(false)
   const [locateError, setLocateError] = useState<string | null>(null)
@@ -70,9 +75,10 @@ export function ForecastProvider({ children }: { children: ReactNode }) {
   )
   const locate = useCallback(() => ask(false), [ask])
 
-  // First visit: ask once, and stay quiet if the answer is no.
+  // First visit: ask once, and stay quiet if the answer is no. Someone who
+  // came for one city hasn't asked about where they are.
   const onFirstVisit = useEffectEvent(() => {
-    if (!saved) ask(true)
+    if (!saved && !start) ask(true)
   })
   useEffect(() => {
     const id = setTimeout(onFirstVisit) // once, even in StrictMode
@@ -100,6 +106,7 @@ export function ForecastProvider({ children }: { children: ReactNode }) {
       locating,
       locateError,
       choose,
+      visit: setPlace,
       locate,
       retry,
     }),

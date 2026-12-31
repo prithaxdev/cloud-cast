@@ -1,7 +1,7 @@
 // What search engines and browser tabs say about each page. The router uses it
 // as pages change; vite.config.ts uses it to write an HTML file for each one.
 
-/** Also written out in public/robots.txt, public/sitemap.xml and vercel.json */
+/** Also written out in public/robots.txt and vercel.json */
 export const SITE = "https://sunspell-app.vercel.app"
 
 export const META = {
@@ -24,5 +24,10 @@ export const META = {
     title: "Weather map of temperatures near you | Sunspell",
     description:
       "Compare the temperature, wind and sky in eight directions around any city, on a street map, by satellite or by terrain. Pick a spot to get its forecast.",
+  },
+  "/weather": {
+    title: "Weather by city: forecasts and best months | Sunspell",
+    description:
+      "Pick a city to see its weather now, the next seven days and what each month is usually like, from average highs and lows to rain and the best time to go.",
   },
 } as const
